@@ -1,0 +1,54 @@
+{
+  "name": "impactzone-automation",
+  "version": "1.1.0",
+  "description": "Playwright automation framework for ImpactZone Gym Management App",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:auth": "playwright test tests/auth/",
+    "test:members": "playwright test tests/members/",
+    "test:plans": "playwright test tests/plans/",
+    "test:payments": "playwright test tests/payments/",
+    "test:attendance": "playwright test tests/attendance/",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test",
+    "test:docker": "docker compose run --rm playwright npm test",
+    "report": "playwright show-report reports/html-report",
+    "allure:generate": "allure generate reports/allure-results --clean -o reports/allure-report",
+    "allure:open": "allure open reports/allure-report",
+    "allure:serve": "allure serve reports/allure-results",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "node -e \"if (!process.env.CI) { try { require('husky') } catch (e) {} }\" && husky || true"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mailparser": "^3.9.9"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "@playwright/test": "^1.44.0",
+    "allure-commandline": "^2.42.1",
+    "allure-playwright": "^3.10.0",
+    "eslint": "^9.9.0",
+    "eslint-plugin-playwright": "^1.6.2",
+    "globals": "^15.9.0",
+    "husky": "^9.1.5",
+    "lint-staged": "^15.2.9",
+    "prettier": "^3.3.3"
+  },
+  "lint-staged": {
+    "*.js": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  }
+}

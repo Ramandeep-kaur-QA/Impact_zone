@@ -1,0 +1,11 @@
+node_modules
+.env
+.git
+.github
+reports
+playwright-report
+test-results
+allure-results
+allure-report
+.auth
+*.zip

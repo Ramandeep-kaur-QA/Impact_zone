@@ -1,0 +1,17 @@
+services:
+  playwright:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: impactzone-automation:latest
+    container_name: impactzone-automation
+    # Credentials/config are supplied via .env (never baked into the image).
+    env_file:
+      - .env
+    environment:
+      - CI=true
+    volumes:
+      # Persist reports to the host so they're visible outside the container.
+      - ./reports:/app/reports
+    ipc: host
+    command: ['npm', 'test']
