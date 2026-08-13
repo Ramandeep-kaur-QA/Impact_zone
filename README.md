@@ -78,9 +78,9 @@ install required OS-level dependencies.
 2. Fill in your real values in `.env`:
 
    ```env
-   BASE_URL=https://staging.meetvalence.com
-   ADMIN_EMAIL=ramandeep@appdeft.biz
-   ADMIN_PASSWORD=Raman@123
+  BASE_URL=https://impactzonev2.appdeft.in
+  ADMIN_EMAIL=admin@example.com
+  ADMIN_PASSWORD=changeme
    SLOW_MO=0
    GMAIL_EMAIL=your-gmail@example.com
    GMAIL_PASSWORD=your-gmail-app-password
@@ -184,6 +184,23 @@ Reports are volume-mounted back to `./reports` on the host.
 Configure these repository secrets before running in CI:
 `BASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `GMAIL_EMAIL`,
 `GMAIL_PASSWORD`. Nothing sensitive is stored in the workflow file itself.
+
+### GitHub Repository Secrets
+
+To run tests in GitHub Actions, add the required repository secrets:
+
+1. Open your repository on GitHub.
+2. Go to Settings → Secrets and variables → Actions.
+3. Click "New repository secret".
+4. Create the following secrets (values come from your environment):
+  - `BASE_URL` (e.g. https://impactzonev2.appdeft.in)
+  - `ADMIN_EMAIL`
+  - `ADMIN_PASSWORD`
+  - `GMAIL_EMAIL` (optional)
+  - `GMAIL_PASSWORD` (optional)
+
+The workflow references these as `secrets.BASE_URL`, etc. Do NOT commit
+any secret values to the repository or share them in PRs.
 
 ## Linting & Formatting
 

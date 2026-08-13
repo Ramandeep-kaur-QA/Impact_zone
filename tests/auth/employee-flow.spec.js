@@ -1,7 +1,8 @@
 const { test, expect } = require('@playwright/test');
 require('dotenv').config();
 
-const BASE_URL = process.env.BASE_URL || 'https://staging.meetvalence.com';
+const BASE_URL = process.env.BASE_URL;
+if (!BASE_URL) throw new Error('Missing required environment variable: BASE_URL');
 
 // Unique suffix per run — avoids duplicate data issues
 const UNIQUE = Date.now();

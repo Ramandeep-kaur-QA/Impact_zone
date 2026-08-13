@@ -2,7 +2,8 @@ const { test, expect, chromium } = require('@playwright/test');
 const path = require('path');
 require('dotenv').config();
 
-const BASE_URL = process.env.BASE_URL || 'https://staging.meetvalence.com';
+const BASE_URL = process.env.BASE_URL;
+if (!BASE_URL) throw new Error('Missing required environment variable: BASE_URL');
 const isCI = !!process.env.CI;
 const SESSION_FILE = path.join(__dirname, '../../.auth/session.json');
 

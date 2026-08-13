@@ -4,11 +4,17 @@
 // ============================================================
 require('dotenv').config();
 
+function requireEnv(name) {
+  const v = process.env[name];
+  if (!v) throw new Error(`Missing required environment variable: ${name}`);
+  return v;
+}
+
 const testData = {
   // ── Credentials ──────────────────────────────────────────
   admin: {
-    email: process.env.ADMIN_EMAIL || 'ramandeep@appdeft.biz',
-    password: process.env.ADMIN_PASSWORD || 'Raman@123',
+    email: requireEnv('ADMIN_EMAIL'),
+    password: requireEnv('ADMIN_PASSWORD'),
   },
 
   invalidCredentials: {

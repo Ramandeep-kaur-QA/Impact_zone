@@ -5,7 +5,8 @@ require('dotenv').config();
 
 const VALID_EMAIL = process.env.ADMIN_EMAIL;
 const VALID_PASSWORD = process.env.ADMIN_PASSWORD;
-const BASE_URL = process.env.BASE_URL || 'https://staging.meetvalence.com';
+const BASE_URL = process.env.BASE_URL;
+if (!BASE_URL) throw new Error('Missing required environment variable: BASE_URL');
 const SESSION_FILE = path.join(__dirname, '../../.auth/session.json');
 const isCI = !!process.env.CI;
 

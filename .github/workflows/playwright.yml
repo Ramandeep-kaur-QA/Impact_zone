@@ -34,18 +34,27 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
         run: npx playwright test
-        continue-on-error: true
         id: run_tests
 
       - name: Generate Allure report
         if: always()
-        run: npm run allure:generate
-        continue-on-error: true
+        run: |
+          if [ -d reports/allure-results ] && [ "$(ls -A reports/allure-results)" ]; then
+            npm run allure:generate || echo 'Allure generation failed (check Java/JRE availability)';
+          else
+            echo 'No Allure results to generate';
+          fi
 
       - name: Upload Playwright HTML report
         if: always()
@@ -72,6 +81,5 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: Fail job if tests failed
-        if: steps.run_tests.outcome == 'failure'
-        run: exit 1
+      # The workflow will naturally fail if the Playwright step exits non-zero.
+      # Artifact upload steps above use `if: always()` so reports are preserved.

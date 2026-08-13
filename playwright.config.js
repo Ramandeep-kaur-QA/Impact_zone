@@ -1,5 +1,16 @@
 // @ts-check
 require('dotenv').config();
+// Enforce required environment variables at load time so missing configuration
+// fails fast with a clear message in both local and CI runs.
+if (!process.env.BASE_URL) {
+  throw new Error('Missing required environment variable: BASE_URL');
+}
+if (!process.env.ADMIN_EMAIL) {
+  throw new Error('Missing required environment variable: ADMIN_EMAIL');
+}
+if (!process.env.ADMIN_PASSWORD) {
+  throw new Error('Missing required environment variable: ADMIN_PASSWORD');
+}
 const { defineConfig, devices } = require('@playwright/test');
 
 // ── Environment detection ──────────────────────────────────────────────
@@ -36,7 +47,7 @@ module.exports = defineConfig({
   ],
 
   use: {
-    baseURL: process.env.BASE_URL || 'https://staging.meetvalence.com',
+    baseURL: process.env.BASE_URL,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'on-first-retry',
